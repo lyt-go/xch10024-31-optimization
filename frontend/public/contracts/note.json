@@ -1,0 +1,57 @@
+{
+  "schema": "field-contract/v1",
+  "key": "note",
+  "name": "随手笔记",
+  "entity": "随手笔记",
+  "version": "2026.12.02-r1",
+  "fields": [
+    {
+      "name": "记录地点",
+      "required": true,
+      "kind": "text",
+      "maxLength": 120
+    },
+    {
+      "name": "观察主题",
+      "required": true,
+      "kind": "text",
+      "maxLength": 120
+    },
+    {
+      "name": "记录人员",
+      "required": true,
+      "kind": "text",
+      "maxLength": 120
+    },
+    {
+      "name": "登记编号",
+      "required": false,
+      "kind": "text",
+      "maxLength": 120
+    },
+    {
+      "name": "负责人",
+      "required": false,
+      "kind": "text",
+      "maxLength": 120
+    },
+    {
+      "name": "生效版本",
+      "required": false,
+      "kind": "text",
+      "maxLength": 120
+    },
+    {
+      "name": "附注",
+      "required": false,
+      "kind": "longtext",
+      "placeholder": "可留空，留空按原空值处理",
+      "maxLength": 1000
+    }
+  ],
+  "requiredFields": [
+    "记录地点",
+    "观察主题",
+    "记录人员"
+  ]
+}

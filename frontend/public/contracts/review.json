@@ -1,0 +1,57 @@
+{
+  "schema": "field-contract/v1",
+  "key": "review",
+  "name": "日志复核",
+  "entity": "日志复核",
+  "version": "2026.12.02-r1",
+  "fields": [
+    {
+      "name": "记录编号",
+      "required": true,
+      "kind": "text",
+      "maxLength": 120
+    },
+    {
+      "name": "复核人员",
+      "required": true,
+      "kind": "text",
+      "maxLength": 120
+    },
+    {
+      "name": "修订说明",
+      "required": true,
+      "kind": "longtext",
+      "maxLength": 1000
+    },
+    {
+      "name": "登记编号",
+      "required": false,
+      "kind": "text",
+      "maxLength": 120
+    },
+    {
+      "name": "负责人",
+      "required": false,
+      "kind": "text",
+      "maxLength": 120
+    },
+    {
+      "name": "生效版本",
+      "required": false,
+      "kind": "text",
+      "maxLength": 120
+    },
+    {
+      "name": "附注",
+      "required": false,
+      "kind": "longtext",
+      "placeholder": "可留空，留空按原空值处理",
+      "maxLength": 1000
+    }
+  ],
+  "requiredFields": [
+    "记录编号",
+    "复核人员",
+    "修订说明"
+  ]
+}

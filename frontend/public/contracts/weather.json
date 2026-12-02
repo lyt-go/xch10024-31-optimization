@@ -1,0 +1,57 @@
+{
+  "schema": "field-contract/v1",
+  "key": "weather",
+  "name": "现场气象",
+  "entity": "现场气象",
+  "version": "2026.12.02-r1",
+  "fields": [
+    {
+      "name": "云量记录",
+      "required": true,
+      "kind": "text",
+      "maxLength": 120
+    },
+    {
+      "name": "风力等级",
+      "required": true,
+      "kind": "text",
+      "maxLength": 120
+    },
+    {
+      "name": "观测时刻",
+      "required": true,
+      "kind": "text",
+      "maxLength": 120
+    },
+    {
+      "name": "登记编号",
+      "required": false,
+      "kind": "text",
+      "maxLength": 120
+    },
+    {
+      "name": "负责人",
+      "required": false,
+      "kind": "text",
+      "maxLength": 120
+    },
+    {
+      "name": "生效版本",
+      "required": false,
+      "kind": "text",
+      "maxLength": 120
+    },
+    {
+      "name": "附注",
+      "required": false,
+      "kind": "longtext",
+      "placeholder": "可留空，留空按原空值处理",
+      "maxLength": 1000
+    }
+  ],
+  "requiredFields": [
+    "云量记录",
+    "风力等级",
+    "观测时刻"
+  ]
+}

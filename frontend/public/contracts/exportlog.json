@@ -1,0 +1,57 @@
+{
+  "schema": "field-contract/v1",
+  "key": "exportlog",
+  "name": "交付记录",
+  "entity": "交付记录",
+  "version": "2026.12.02-r1",
+  "fields": [
+    {
+      "name": "导出范围",
+      "required": true,
+      "kind": "text",
+      "maxLength": 120
+    },
+    {
+      "name": "接收人员",
+      "required": true,
+      "kind": "text",
+      "maxLength": 120
+    },
+    {
+      "name": "交付时刻",
+      "required": true,
+      "kind": "text",
+      "maxLength": 120
+    },
+    {
+      "name": "登记编号",
+      "required": false,
+      "kind": "text",
+      "maxLength": 120
+    },
+    {
+      "name": "负责人",
+      "required": false,
+      "kind": "text",
+      "maxLength": 120
+    },
+    {
+      "name": "生效版本",
+      "required": false,
+      "kind": "text",
+      "maxLength": 120
+    },
+    {
+      "name": "附注",
+      "required": false,
+      "kind": "longtext",
+      "placeholder": "可留空，留空按原空值处理",
+      "maxLength": 1000
+    }
+  ],
+  "requiredFields": [
+    "导出范围",
+    "接收人员",
+    "交付时刻"
+  ]
+}

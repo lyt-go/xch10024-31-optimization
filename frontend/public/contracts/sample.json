@@ -1,0 +1,72 @@
+{
+  "schema": "field-contract/v1",
+  "key": "sample",
+  "name": "采样标记",
+  "entity": "采样标记",
+  "version": "2026.12.02-r1",
+  "fields": [
+    {
+      "name": "样点编号",
+      "required": true,
+      "kind": "text",
+      "placeholder": "例如：P7",
+      "maxLength": 120
+    },
+    {
+      "name": "采样深度",
+      "required": true,
+      "kind": "depth-cm",
+      "placeholder": "例如：22厘米",
+      "maxLength": 120
+    },
+    {
+      "name": "采样方法",
+      "required": true,
+      "kind": "text",
+      "maxLength": 120
+    },
+    {
+      "name": "登记编号",
+      "required": false,
+      "kind": "text",
+      "maxLength": 120
+    },
+    {
+      "name": "负责人",
+      "required": false,
+      "kind": "text",
+      "maxLength": 120
+    },
+    {
+      "name": "生效版本",
+      "required": false,
+      "kind": "text",
+      "maxLength": 120
+    },
+    {
+      "name": "附注",
+      "required": false,
+      "kind": "longtext",
+      "placeholder": "可留空，留空按原空值处理",
+      "maxLength": 1000
+    }
+  ],
+  "requiredFields": [
+    "样点编号",
+    "采样深度",
+    "采样方法"
+  ],
+  "link": {
+    "testId": "create-关联路径编号",
+    "label": "关联点位路径编号",
+    "extraKey": "关联路径编号",
+    "placeholder": "输入已确认点位的路径编号，例如：北坡-07",
+    "description": "按路径编号精确关联本次已确认的观察点位；同名点位不会被误关联。"
+  },
+  "depthRule": {
+    "field": "采样深度",
+    "unit": "cm",
+    "thresholdCm": 20,
+    "supplementCodePrefix": "BC-P7"
+  }
+}

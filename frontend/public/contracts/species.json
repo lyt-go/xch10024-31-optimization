@@ -1,0 +1,57 @@
+{
+  "schema": "field-contract/v1",
+  "key": "species",
+  "name": "物种观察",
+  "entity": "物种观察",
+  "version": "2026.12.02-r1",
+  "fields": [
+    {
+      "name": "物种名称",
+      "required": true,
+      "kind": "text",
+      "maxLength": 120
+    },
+    {
+      "name": "个体数量",
+      "required": true,
+      "kind": "number",
+      "maxLength": 120
+    },
+    {
+      "name": "活动迹象",
+      "required": true,
+      "kind": "text",
+      "maxLength": 120
+    },
+    {
+      "name": "登记编号",
+      "required": false,
+      "kind": "text",
+      "maxLength": 120
+    },
+    {
+      "name": "负责人",
+      "required": false,
+      "kind": "text",
+      "maxLength": 120
+    },
+    {
+      "name": "生效版本",
+      "required": false,
+      "kind": "text",
+      "maxLength": 120
+    },
+    {
+      "name": "附注",
+      "required": false,
+      "kind": "longtext",
+      "placeholder": "可留空，留空按原空值处理",
+      "maxLength": 1000
+    }
+  ],
+  "requiredFields": [
+    "物种名称",
+    "个体数量",
+    "活动迹象"
+  ]
+}

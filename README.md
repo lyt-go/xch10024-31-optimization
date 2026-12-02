@@ -71,6 +71,46 @@ npm run build
   `frontend/src/domain/<模块>.ts`，共享页面不写业务判断。
 - 想回到初始数据：清掉浏览器里 `field-notebook:entries` 这一项，或调用 `resetModule(模块)`。
 
+## 登记字段契约与模块切换稳定性
+
+- 每个模块的登记表单使用**按需加载的字段契约**：打开登记弹窗时请求
+  `frontend/public/contracts/<moduleKey>.json`（契约源定义在
+  `frontend/src/data/contracts.ts`，由同一套字段顺序生成）。契约包含 canonical
+  字段顺序、必填项与字段类型；CSV 列始终以 `modules.ts` 的 `meta.fields` 为准，
+  契约扩展（如采样的关联路径、深度规则）不进 CSV。
+- 每个弹窗会话持有自己的契约与加载令牌（`WorkbenchView.vue` 中的
+  `contractSession`）。切换模块或关闭弹窗后，旧模块迟到的契约响应会被丢弃，
+  不会校验新表单，提交也只按当前模块的字段顺序落盘。
+- 契约加载失败时弹窗保留全部已填值，显示「重新加载规则」；契约未就绪前提交按钮
+  禁用，`submitCreate` 还有同样的硬守卫，未核验记录无法提交。
+- 故障/延迟可用于复现：URL 参数 `?contractDelay=毫秒`、`?contractFail=sample`、
+  `?contractFailOnce=sample`；或在控制台用
+  `window.__FIELD_NOTEBOOK__.contract.control.fail('sample', { once: true })` /
+  `setDelay(ms)` / `clear()`；Playwright 也可直接拦截
+  `**/contracts/<key>.json` 做延迟或 abort/500。
+- 本地存储每次以 localStorage 为最新真相再做读改写，并监听 `storage` 与
+  `field-notebook:store-changed` 事件，保证同一浏览器多个标签页（如甲、乙两页）
+  不会用陈旧缓存互相覆盖记录。
+
+## 点位—采样—深度复核—补采链路
+
+- 观察点位仍按「点位名称、区域名称、路径编号」登记；确认后的点位行提供
+  「登记采样」，跳转 `/sample?linkPath=<路径编号>` 并预填关联。采样表单的
+  「关联点位路径编号」按**路径编号精确匹配已确认点位**，同名点位不会被误关联；
+  关联信息作为行扩展键保存并在采样表「关联点位」列展示，不改变 sample.csv 列。
+- 采样深度按厘米解析（`22厘米`/`22cm`/`18` 均可）。同一 `样点编号`（如 P7）下
+  首测（最早受理）与之后签收的复量是两条测量记录，不会被另登成新编号。
+- 「日志复核」页的深度核对面板（`src/components/DepthReviewPanel.vue`，
+  工作流在 `src/api/review-workflow.ts`）支持：履行原单核对查出最早受理深度；
+  把未采用深度登记为复核材料（不新增样点）；签收复量时在原编号下采用复量深度、
+  回写首测依据。复核候选只含已落盘且通过字段核验的记录，规则加载失败页面里
+  未提交的表单值不参与复核。
+- 正式采用深度按 `src/domain/depth.ts` 的 20 厘米阈值判定；不足时在原 P7 下
+  幂等开出一条补采安排（存储切片 `resupply`，编号 `BC-<样点>-001`，
+  采样页 `ResupplyPanel.vue` 展示 `data-testid="resupply-row-<样点编号>"`）。
+- 自动化核验桥接在 `window.__FIELD_NOTEBOOK__`（`src/api/debug-api.ts`），
+  可读取完整存储 blob、调用同一套服务与复核工作流。
+
 ## 工作台使用
 
 移动入口 /desk/index.html。使用 HTTPS 或 localhost 首次在线打开。草稿存于 localStorage，确认的日志存于 IndexedDB。支持定位、离线重开及 JSON 导出，数据按设备及站点保留。

@@ -1,0 +1,58 @@
+{
+  "schema": "field-contract/v1",
+  "key": "site",
+  "name": "观察点位",
+  "entity": "观察点位",
+  "version": "2026.12.02-r1",
+  "fields": [
+    {
+      "name": "点位名称",
+      "required": true,
+      "kind": "text",
+      "maxLength": 120
+    },
+    {
+      "name": "区域名称",
+      "required": true,
+      "kind": "text",
+      "maxLength": 120
+    },
+    {
+      "name": "路径编号",
+      "required": true,
+      "kind": "text",
+      "placeholder": "例如：北坡-07",
+      "maxLength": 120
+    },
+    {
+      "name": "登记编号",
+      "required": false,
+      "kind": "text",
+      "maxLength": 120
+    },
+    {
+      "name": "负责人",
+      "required": false,
+      "kind": "text",
+      "maxLength": 120
+    },
+    {
+      "name": "生效版本",
+      "required": false,
+      "kind": "text",
+      "maxLength": 120
+    },
+    {
+      "name": "附注",
+      "required": false,
+      "kind": "longtext",
+      "placeholder": "可留空，留空按原空值处理",
+      "maxLength": 1000
+    }
+  ],
+  "requiredFields": [
+    "点位名称",
+    "区域名称",
+    "路径编号"
+  ]
+}

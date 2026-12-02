@@ -1,0 +1,57 @@
+{
+  "schema": "field-contract/v1",
+  "key": "route",
+  "name": "步行路线",
+  "entity": "步行路线",
+  "version": "2026.12.02-r1",
+  "fields": [
+    {
+      "name": "起始点位",
+      "required": true,
+      "kind": "text",
+      "maxLength": 120
+    },
+    {
+      "name": "终止点位",
+      "required": true,
+      "kind": "text",
+      "maxLength": 120
+    },
+    {
+      "name": "路段长度",
+      "required": true,
+      "kind": "number",
+      "maxLength": 120
+    },
+    {
+      "name": "登记编号",
+      "required": false,
+      "kind": "text",
+      "maxLength": 120
+    },
+    {
+      "name": "负责人",
+      "required": false,
+      "kind": "text",
+      "maxLength": 120
+    },
+    {
+      "name": "生效版本",
+      "required": false,
+      "kind": "text",
+      "maxLength": 120
+    },
+    {
+      "name": "附注",
+      "required": false,
+      "kind": "longtext",
+      "placeholder": "可留空，留空按原空值处理",
+      "maxLength": 1000
+    }
+  ],
+  "requiredFields": [
+    "起始点位",
+    "终止点位",
+    "路段长度"
+  ]
+}

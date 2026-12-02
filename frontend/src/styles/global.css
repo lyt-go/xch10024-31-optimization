@@ -253,3 +253,90 @@ h2 {
 }
 .status-legend { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 10px; font-size: 12px; color: var(--muted); }
 .legend-item { background: #eef2f7; border-radius: 999px; padding: 2px 10px; }
+
+/* ===== 场景化登记契约 / 深度复核 / 补采安排 ===== */
+.btn.small { padding: 2px 8px; font-size: 12px; margin-left: 8px; }
+.btn[disabled] { opacity: .55; cursor: not-allowed; }
+.primary-link { color: #175849; font-weight: 700; }
+
+.contract-status {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+  font-size: 12px; color: #50665e; background: #eef4ef; border: 1px solid #cfdbd5;
+  border-radius: 8px; padding: 8px 10px; margin-bottom: 12px; line-height: 1.5;
+}
+.contract-status[data-state='error'] { background: #fdeceb; border-color: #f3c2bd; color: #b42318; }
+.contract-status[data-state='ready'] { background: #e9f5ec; border-color: #bfe0c8; color: #1d6b3a; }
+.contract-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.contract-dot.loading { background: #b7791f; animation: contract-pulse 1s infinite ease-in-out; }
+.contract-dot.error { background: #b42318; }
+.contract-dot.ok { background: #1d6b3a; }
+@keyframes contract-pulse { 0%,100% { opacity: .35; } 50% { opacity: 1; } }
+
+.form-error {
+  background: #fdeceb; border: 1px solid #f3c2bd; color: #b42318;
+  border-radius: 8px; padding: 8px 10px; font-size: 13px; margin-bottom: 12px;
+}
+.create-field .required-mark { color: #b42318; font-style: normal; font-size: 11px; margin-left: 6px; }
+.create-field .optional-mark { color: #64748b; font-style: normal; font-size: 11px; margin-left: 6px; font-weight: 400; }
+.field-error { display: block; color: #b42318; font-size: 12px; margin-top: 4px; }
+.create-field input[aria-invalid='true'] { border-color: #d92d20; }
+.link-field { border-top: 1px dashed #cfdbd5; padding-top: 10px; }
+.link-hint { display: block; margin-top: 4px; font-size: 12px; line-height: 1.5; }
+.link-hint[data-state='ok'] { color: #1d6b3a; }
+.link-hint[data-state='error'] { color: #b42318; }
+.link-path { color: #50665e; font-size: 12px; }
+
+.scenario-panel {
+  background: #fff; border: 1px solid var(--border); border-radius: 12px;
+  padding: 16px 18px; margin: 18px 0;
+}
+.panel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.panel-head h3 { margin: 0 0 4px; font-size: 16px; color: #192e27; }
+.panel-desc { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.6; max-width: 900px; }
+.panel-empty { color: var(--muted); font-size: 13px; padding: 14px 2px; }
+.panel-message { font-size: 13px; border-radius: 8px; padding: 9px 12px; margin: 10px 0 0; line-height: 1.6; }
+.panel-message.ok { background: #e9f5ec; color: #1d6b3a; border: 1px solid #bfe0c8; }
+.panel-message.error { background: #fdeceb; color: #b42318; border: 1px solid #f3c2bd; }
+
+.badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; background: #eef4ef; color: #175849; border: 1px solid #cfdbd5; }
+.badge-ok { background: #e9f5ec; color: #1d6b3a; border-color: #bfe0c8; }
+.badge[data-status='核对中'] { background: #fff7e6; color: #9a6700; border-color: #f0dfa8; }
+.badge[data-status='原单已核对'] { background: #e8f0fe; color: #174ea6; border-color: #c3d5f7; }
+.badge[data-status='复量已签收'] { background: #e9f5ec; color: #1d6b3a; border-color: #bfe0c8; }
+.tag-first {
+  display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 4px;
+  background: #e8f0fe; color: #174ea6; font-size: 11px; vertical-align: middle;
+}
+
+.review-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin: 14px 0 6px; }
+.review-field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+.review-field input { border: 1px solid var(--border); border-radius: 6px; padding: 7px 10px; font-size: 13px; min-width: 150px; }
+.case-summary { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; background: #f4f8f5; border: 1px solid #dce7e0; border-radius: 8px; padding: 10px 12px; margin: 10px 0; font-size: 13px; }
+.depth-records { margin-top: 12px; }
+.depth-records h4, .material-box h4 { font-size: 14px; margin: 12px 0 8px; }
+.material-box { margin-top: 16px; border-top: 1px dashed var(--border); padding-top: 6px; }
+.material-form { display: flex; flex-wrap: wrap; gap: 8px; }
+.material-form input { border: 1px solid var(--border); border-radius: 6px; padding: 7px 10px; font-size: 13px; flex: 1; min-width: 180px; }
+.material-list { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.material-list li { background: #faf7ee; border: 1px solid #ece2c2; border-radius: 8px; padding: 8px 10px; font-size: 13px; display: flex; gap: 10px; flex-wrap: wrap; }
+.material-list li strong { color: #9a6700; }
+.material-list li span { color: var(--muted); }
+
+.detail-modal { width: min(640px, 100%); }
+.detail-list { margin: 0 0 12px; display: grid; grid-template-columns: 110px 1fr; gap: 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.detail-row { display: contents; }
+.detail-row dt { background: #f4f7f5; padding: 8px 10px; font-size: 12.5px; color: var(--muted); border-bottom: 1px solid var(--border); }
+.detail-row dd { margin: 0; padding: 8px 10px; font-size: 13px; border-bottom: 1px solid var(--border); white-space: pre-wrap; word-break: break-word; min-height: 20px; }
+.detail-row:last-child dt, .detail-row:last-child dd { border-bottom: none; }
+.detail-modal textarea { width: 100%; border: 1px solid var(--border); border-radius: 6px; padding: 8px; font: inherit; }
+
+/* 模块切换稳定性：登记弹窗打开且契约仍在按需加载时，侧栏导航仍可切换模块，
+   旧模块未返回的加载响应由组件会话令牌丢弃，不会污染新模块表单。 */
+.app-side { z-index: 30; }
+@media (max-width: 860px) {
+  .app-shell { flex-direction: column; }
+  .app-side { position: static; height: auto; width: 100%; }
+  .nav-list { flex-direction: row; flex-wrap: wrap; }
+}
+
+.success-text { color: #1d6b3a; font-weight: 600; }

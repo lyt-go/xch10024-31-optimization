@@ -1,0 +1,57 @@
+{
+  "schema": "field-contract/v1",
+  "key": "gear",
+  "name": "随行器材",
+  "entity": "随行器材",
+  "version": "2026.12.02-r1",
+  "fields": [
+    {
+      "name": "器材编号",
+      "required": true,
+      "kind": "text",
+      "maxLength": 120
+    },
+    {
+      "name": "校准时刻",
+      "required": true,
+      "kind": "text",
+      "maxLength": 120
+    },
+    {
+      "name": "电量记录",
+      "required": true,
+      "kind": "number",
+      "maxLength": 120
+    },
+    {
+      "name": "登记编号",
+      "required": false,
+      "kind": "text",
+      "maxLength": 120
+    },
+    {
+      "name": "负责人",
+      "required": false,
+      "kind": "text",
+      "maxLength": 120
+    },
+    {
+      "name": "生效版本",
+      "required": false,
+      "kind": "text",
+      "maxLength": 120
+    },
+    {
+      "name": "附注",
+      "required": false,
+      "kind": "longtext",
+      "placeholder": "可留空，留空按原空值处理",
+      "maxLength": 1000
+    }
+  ],
+  "requiredFields": [
+    "器材编号",
+    "校准时刻",
+    "电量记录"
+  ]
+}
